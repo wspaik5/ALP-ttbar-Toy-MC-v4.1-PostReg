@@ -1,0 +1,16 @@
+ID,Tier,Description,Criterion,Value,Status
+G0,Gate,Reproduction of the published v4.0 VELO rows (seeds 250-299) with variant L0,,,PASS
+G1,Gate,"Structural, worker-state and stage-1 identity checks (seeds 500-599)",,,PASS
+G2,Gate,Ceiling criterion,,,PASS
+C1,Core,The position-only tag gives a lower toy UL proxy than the full tag (replication of v4.0),"mean UL_pos/UL_full < 1 (L0, arm M, x = 0)",0.9867296864,CONFIRMED
+C2,Core,Removing the longitudinal fit term closes the gap between the position-only and the full tag,"|R_UL(L1) - 1| < |R_UL(L0) - 1| (arm M, x = 0)","[1.1365744021, 0.9867296864, 0.1365744021, 0.0132703136]",REFUTED
+C3,Core,Capping the band distance at 6.25 mm leaves the comparison practically unchanged,"|R_UL(L2) - R_UL(L0)| < 0.005 (arm M, x = 0)","[0.9867296864, 0.9867296864, 0.0]",CONFIRMED
+C4,Core,The 3% held-out two-stage cost stays under 1% at every overlay up to x = 200,"rho_ho(0.97) < 1.01 for x = 0, 25, 50, 100, 200 (L0, arm M)","[1.0044783481, 1.0052194784, 1.0057709494, 1.0074704442, 1.0090347748]",CONFIRMED
+S1,Secondary,The full-fit fraction replicates v4.0,"|f_fit^ho(0.97) - 0.8293887583| < 0.02 (L0, M, x = 0)","[0.8298018916, 0.0004131333]",CONFIRMED
+S2,Secondary,With the true-z fit term (arm T) the full tag is clearly better than the position-only tag,"R_UL(L0, arm T, x = 0) > 1.10",1.2212594098,CONFIRMED
+S3,Secondary,"In arm T, removing the longitudinal term removes most of that advantage","R_UL(L1, T, x = 0) < R_UL(L0, T, x = 0) - 0.10","[1.1365744021, 1.2212594098, 0.0846850077]",REFUTED
+S4,Secondary,The 2% held-out cost stays under 0.5%,"rho_ho(0.98) < 1.005 (L0, M, x = 0)",1.0041124037,CONFIRMED
+S5,Secondary,The 3% held-out cost stays under 1% in every variant,"rho_ho(0.97) < 1.01 for L0, L1, L2 (M, x = 0)","[1.0044783481, 1.0108234356, 1.0044783481]",REFUTED
+D1,Diagnostic,Capping the band distance changes the comparison little at every overlay,|R_UL(L2) - R_UL(L0)| < 0.005 for every x (arm M),"[0.0, 0.0, 0.0, 1.13256e-05, 0.0001248353, 0.0016784131]",CONFIRMED
+D2,Diagnostic,The sign of R_UL - 1 changes at least once over the overlay grid,"L0, arm M, x = 0 ... 400: rounded R_UL < 1 at some x and > 1 at another; values equal to 1 count as neither","[0.9867296864, 0.9768649278, 0.9845675361, 1.0048651027, 0.9981651895, 1.146306107]",CONFIRMED
+OVERALL,,Overall verdict,,,PARTIAL
